@@ -1,3 +1,6 @@
+
+https://www.jianshu.com/p/276d59cbc529
+
 一 安装前准备
 ```
 1、检查是否已经安装过mysql，执行命令
