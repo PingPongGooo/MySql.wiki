@@ -246,5 +246,109 @@ desc[ribe]  表名
 ```
 
 ```
+删除表
+drop table [if exists] 表1，表2
 
 ```
+
+```
+修改表
+alter table 表名
+
+1.添加字段：
+alter table 表名 add [column] 字段名 数据类型 [位置]
+alter table teacher add age int;
+2.删除字段：
+alter table 表 drop [column] 字段名
+alter table teacher drop email;
+
+3.修改字段(改名改类型)：
+alter table 表 change [column] 原字段名 新字段名 数据类型...
+alter table teacher change sex xingbie int;
+
+4.修改字段（不改名）：
+alter table 表 modify 字段名 字段属性...
+alter table teacher modify xingbie varchar(2);
+
+5.修改引擎：
+alter table 表名 engine=引擎名；
+引擎是存储数据的一种方式，引擎不同，存储数据格式不同。
+
+alter table teacher engine=myisam;
+
+show create table teacher\G
+
+
+6. 修改表名：
+alter table 表名 rename to 新表名
+alter table teacher rename to stu;
+
+```
+
+```
+插入数据
+insert into 表名（字段名，字段名,...）values (值1，值2，...)
+insert into stu (id,name,addr,score) values (1,'tom','上海',88);
+insert into stu (name,addr,score,id) values ('berry','北京',77，2);
+insert into stu (id,name,addr) values (3,'kitty','上海');
+insert into stu (name,addr) values ('rose','北京');
+insert into stu (id,name,addr,score) values (null,'李白','上海',66);
+insert into stu values (null,'杜甫','北京',null);
+insert into stu values (null,'杜甫',null,78);
+insert into stu values (null,'李清照',default,66);
+insert into stu values (null,'辛弃疾',default,66),(null,'岳飞','河南',77);
+
+
+```
+
+```
+update 表名 set 字段=值 [where 条件]
+
+update stu set addr='山东' where id = 1;
+
+update stu set score=99 where name = 'kitty';
+
+update stu set addr='上海', score=66 where name = 'berry';
+
+update stu set score=60 where addr = '上海';
+
+update stu set addr='湖南', score=70;
+
+```
+
+```
+删除数据
+delete from 表名 [where 条件]
+
+delete from stu where id=1;
+
+```
+
+```
+清空表：truncate table 表名
+truncate table stu;
+
+```
+
+```
+delete from 表 和 truncate table 表区别？
+delete from 表：遍历表记录，一条一条的删除
+truncate table：将原表销毁，再创建一个同结构的新表。
+就清空表而言，这种方法效率高。
+```
+
+```
+查询表：
+select 列名 from 表;
+
+select *from stu;
+
+```
+
+
+
+
+
+
+
+
